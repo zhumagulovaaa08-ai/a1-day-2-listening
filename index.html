@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Mixlass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            color: #fff;
+            background-color: #f97316;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+        .main-title {
+            font-weight: 700;
+            font-size: 2rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+        .section {
+            margin-top: 2rem;
+        }
+        .section-title {
+            background-color: #0b1a30;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+        .task-number {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .question {
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+        .person-block {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background-color: #f9fafb;
+        }
+        .person-block-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        .question-item {
+            margin-bottom: 1rem;
+        }
+        .question-item input, .question-item select {
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            outline: none;
+            width: 100%;
+        }
+        .question-item input:focus, .question-item select:focus {
+            border-color: #f97316;
+        }
+        .question-item .feedback {
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+        .correct {
+            color: #10b981;
+        }
+        .incorrect {
+            color: #ef4444;
+        }
+        .explanation {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-left: 0;
+            margin-top: 0.25rem;
+        }
+        .options-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .option-button {
+            background-color: #f3f4f6;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-button:hover {
+            background-color: #e5e7eb;
+        }
+        .option-button.selected {
+            background-color: #f97316;
+            color: #fff;
+            border-color: #f97316;
+        }
+        .word-bank {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 1rem;
+            background-color: #f3f4f6;
+            border-radius: 0.5rem;
+        }
+        .word-bank-item {
+            padding: 0.25rem 0.75rem;
+            background-color: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+        }
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .action-button {
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            color: #fff;
+            border-radius: 0.75rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .check-button {
+            background-color: #f97316;
+        }
+        .check-button:hover {
+            background-color: #e56613;
+        }
+        .reset-button {
+            background-color: #4b5563;
+        }
+        .reset-button:hover {
+            background-color: #374151;
+        }
+        .transcript-button {
+            background-color: #0b1a30;
+        }
+        .transcript-button:hover {
+            background-color: #1a273b;
+        }
+        .audio-script {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f9fafb;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            display: none;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+        .question-item .select-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+        .question-item .select-wrapper::after {
+            content: '▼';
+            font-size: 0.75rem;
+            color: #4b5563;
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        .question-item select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding-right: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">English with Mixlass</h1>
+            <p class="subtitle">LEARN.SHARE.CONNECT</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">GRAMMAR</h2>
+            <div class="mt-4">
+                <p class="text-xl font-bold">present simple be: I, you</p>
+            </div>
+        </div>
+        
+        <!-- Task 1 -->
+        <div class="section">
+            <div class="task-number">1</div>
+            <p class="mt-2">Listen again. Choose the correct alternative.</p>
+            <div class="mt-4">
+                <!-- Hugo -->
+                <div class="person-block">
+                    <div class="person-block-grid">
+                        <div class="font-semibold">Name:</div>
+                        <div><input type="text" id="t1-hugo-name" placeholder="Hugo Martin"></div>
+                        <div class="font-semibold">Nationality:</div>
+                        <div class="options-group" data-correct-answer="French" data-question-id="t1-hugo-nationality">
+                            <button class="option-button">Spanish</button>
+                            <button class="option-button">French</button>
+                        </div>
+                        <div class="font-semibold">City:</div>
+                        <div class="options-group" data-correct-answer="Marseilles" data-question-id="t1-hugo-city">
+                            <button class="option-button">Paris</button>
+                            <button class="option-button">Marseilles</button>
+                        </div>
+                        <div class="font-semibold">Student / Teacher:</div>
+                        <div class="options-group" data-correct-answer="Student" data-question-id="t1-hugo-status">
+                            <button class="option-button">Student</button>
+                            <button class="option-button">Teacher</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emi -->
+                <div class="person-block">
+                    <div class="person-block-grid">
+                        <div class="font-semibold">Name:</div>
+                        <div><input type="text" id="t1-emi-name" placeholder="Emi Ito"></div>
+                        <div class="font-semibold">Nationality:</div>
+                        <div class="options-group" data-correct-answer="Japanese" data-question-id="t1-emi-nationality">
+                            <button class="option-button">Japanese</button>
+                            <button class="option-button">French</button>
+                        </div>
+                        <div class="font-semibold">City:</div>
+                        <div class="options-group" data-correct-answer="Osaka" data-question-id="t1-emi-city">
+                            <button class="option-button">Tokyo</button>
+                            <button class="option-button">Osaka</button>
+                        </div>
+                        <div class="font-semibold">Student / Teacher:</div>
+                        <div class="options-group" data-correct-answer="Student" data-question-id="t1-emi-status">
+                            <button class="option-button">Student</button>
+                            <button class="option-button">Teacher</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jess -->
+                <div class="person-block">
+                    <div class="person-block-grid">
+                        <div class="font-semibold">Name:</div>
+                        <div><input type="text" id="t1-jess-name" placeholder="Jess Fraser"></div>
+                        <div class="font-semibold">Nationality:</div>
+                        <div class="options-group" data-correct-answer="British" data-question-id="t1-jess-nationality">
+                            <button class="option-button">British</button>
+                            <button class="option-button">American</button>
+                        </div>
+                        <div class="font-semibold">City:</div>
+                        <div class="options-group" data-correct-answer="Cardiff" data-question-id="t1-jess-city">
+                            <button class="option-button">London</button>
+                            <button class="option-button">Cardiff</button>
+                        </div>
+                        <div class="font-semibold">Student / Teacher:</div>
+                        <div class="options-group" data-correct-answer="Teacher" data-question-id="t1-jess-status">
+                            <button class="option-button">Student</button>
+                            <button class="option-button">Teacher</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="section">
+            <div class="task-number">2</div>
+            <p class="mt-2">Complete the sentences with the words in the box.</p>
+            <div class="mt-4">
+                <div class="word-bank">
+                    <div class="word-bank-item">are</div>
+                    <div class="word-bank-item">from</div>
+                    <div class="word-bank-item">I'm</div>
+                    <div class="word-bank-item">meet</div>
+                    <div class="word-bank-item">not</div>
+                    <div class="word-bank-item">where</div>
+                </div>
+                <div class="mt-4">
+                    <div class="question-item">
+                        <span class="font-semibold">1.</span> Hello, I<span class="select-wrapper mx-2"><select id="t2-1">
+                            <option value="">...</option>
+                            <option value="are">are</option>
+                            <option value="from">from</option>
+                            <option value="I'm">I'm</option>
+                            <option value="meet">meet</option>
+                            <option value="not">not</option>
+                            <option value="where">where</option>
+                        </select></span>Hugo.
+                        <div id="feedback2-1" class="feedback"></div>
+                    </div>
+                    <div class="question-item">
+                        <span class="font-semibold">2.</span> Nice to<span class="select-wrapper mx-2"><select id="t2-2">
+                            <option value="">...</option>
+                            <option value="are">are</option>
+                            <option value="from">from</option>
+                            <option value="I'm">I'm</option>
+                            <option value="meet">meet</option>
+                            <option value="not">not</option>
+                            <option value="where">where</option>
+                        </select></span>you.
+                        <div id="feedback2-2" class="feedback"></div>
+                    </div>
+                    <div class="question-item">
+                        <span class="font-semibold">3.</span><span class="select-wrapper mx-2"><select id="t2-3">
+                            <option value="">...</option>
+                            <option value="are">are</option>
+                            <option value="from">from</option>
+                            <option value="I'm">I'm</option>
+                            <option value="meet">meet</option>
+                            <option value="not">not</option>
+                            <option value="where">where</option>
+                        </select></span>you a student here?
+                        <div id="feedback2-3" class="feedback"></div>
+                    </div>
+                    <div class="question-item">
+                        <span class="font-semibold">4.</span> Are you<span class="select-wrapper mx-2"><select id="t2-4">
+                            <option value="">...</option>
+                            <option value="are">are</option>
+                            <option value="from">from</option>
+                            <option value="I'm">I'm</option>
+                            <option value="meet">meet</option>
+                            <option value="not">not</option>
+                            <option value="where">where</option>
+                        </select></span>Paris?
+                        <div id="feedback2-4" class="feedback"></div>
+                    </div>
+                    <div class="question-item">
+                        <span class="font-semibold">5.</span> I'm from Osaka. Where<span class="select-wrapper mx-2"><select id="t2-5">
+                            <option value="">...</option>
+                            <option value="are">are</option>
+                            <option value="from">from</option>
+                            <option value="I'm">I'm</option>
+                            <option value="meet">meet</option>
+                            <option value="not">not</option>
+                            <option value="where">where</option>
+                        </select></span>you from?
+                        <div id="feedback2-5" class="feedback"></div>
+                    </div>
+                    <div class="question-item">
+                        <span class="font-semibold">6.</span><span class="select-wrapper mx-2"><select id="t2-6">
+                            <option value="">...</option>
+                            <option value="are">are</option>
+                            <option value="from">from</option>
+                            <option value="I'm">I'm</option>
+                            <option value="meet">meet</option>
+                            <option value="not">not</option>
+                            <option value="where">where</option>
+                        </select></span>from London.
+                        <div id="feedback2-6" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="buttons-container">
+            <button id="checkButton" class="action-button check-button">Проверить</button>
+            <button id="resetButton" class="action-button reset-button">Сбросить</button>
+            <button id="transcriptButton" class="action-button transcript-button">Скрипт аудио</button>
+        </div>
+
+        <div id="audioScript" class="audio-script">
+            <p class="font-bold text-lg">Audio 1.04</p>
+            <br>
+            <p>H: Hello. I'm Hugo.</p>
+            <p>E: Hi Hugo. I'm Emi. Nice to meet you.</p>
+            <p>H: Nice to meet you, too. Are you a student here?</p>
+            <p>E: Yes, I am. Are you a student, too?</p>
+            <p>H: Yes, I am. I'm French.</p>
+            <p>E: Ah, you're from France! Are you from Paris?</p>
+            <p>H: No, I'm not. I'm from Marseilles. Where are you from, Emi?</p>
+            <p>E: I'm from Osaka in Japan.</p>
+            <p>J: Hello everyone! I'm Jess. I'm a teacher here at London Central University. I'm British, but I'm not from London. I'm from Cardiff. It's nice to meet you all.</p>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Answers for Task 1
+            const answers1 = {
+                't1-hugo-name': ["Hugo Martin"],
+                't1-hugo-nationality': ["French"],
+                't1-hugo-city': ["Marseilles"],
+                't1-hugo-status': ["Student"],
+                't1-emi-name': ["Emi Ito"],
+                't1-emi-nationality': ["Japanese"],
+                't1-emi-city': ["Osaka"],
+                't1-emi-status': ["Student"],
+                't1-jess-name': ["Jess Fraser"],
+                't1-jess-nationality': ["British"],
+                't1-jess-city': ["Cardiff"],
+                't1-jess-status': ["Teacher"]
+            };
+
+            // Answers for Task 2
+            const answers2 = {
+                't2-1': "I'm",
+                't2-2': "meet",
+                't2-3': "are",
+                't2-4': "from",
+                't2-5': "are",
+                't2-6': "I'm"
+            };
+
+            // Explanations for all tasks
+            const explanations = {
+                // Task 1
+                't1-hugo-name': "Имя Hugo Martin названо в начале диалога.",
+                't1-hugo-nationality': "Уго говорит, что он 'French'.",
+                't1-hugo-city': "Он говорит, что он 'from Marseilles', а не из Парижа.",
+                't1-hugo-status': "В диалоге он говорит, что он 'a student'.",
+                't1-emi-name': "Имя Emi Ito названо в начале диалога.",
+                't1-emi-nationality': "Она говорит, что она 'from Osaka in Japan', поэтому ее национальность 'Japanese'.",
+                't1-emi-city': "Она говорит, что она 'from Osaka'.",
+                't1-emi-status': "Она говорит, что она 'a student'.",
+                't1-jess-name': "Имя Jess Fraser названо в конце диалога.",
+                't1-jess-nationality': "Она говорит, что она 'British'.",
+                't1-jess-city': "Она говорит, что она 'from Cardiff', а не из Лондона.",
+                't1-jess-status': "Она говорит, что она 'a teacher'.",
+
+                // Task 2
+                't2-1': "Для 'I' используется форма 'am', которая здесь сокращена до 'I'm'.",
+                't2-2': "'Nice to meet you' — стандартное приветствие.",
+                't2-3': "В вопросе 'Are you...' глагол 'are' ставится в начало.",
+                't2-4': "Предлог 'from' используется, чтобы указать, откуда вы родом.",
+                't2-5': "В вопросе 'where... from' глагол 'are' ставится перед 'you'.",
+                't2-6': "Сокращение 'I'm' используется для 'I am'.",
+            };
+
+            // Event listeners for all multiple-choice buttons
+            document.querySelectorAll('.options-group').forEach(group => {
+                group.addEventListener('click', (e) => {
+                    const button = e.target;
+                    if (button.tagName === 'BUTTON') {
+                        group.querySelectorAll('.option-button').forEach(btn => {
+                            btn.classList.remove('selected');
+                        });
+                        button.classList.add('selected');
+                    }
+                });
+            });
+
+            // Clean string for comparison
+            const normalizeString = (str) => {
+                if (typeof str !== 'string') return '';
+                return str.toLowerCase().replace(/[.,?!'’`‘]/g, '').trim().replace(/\s+/g, ' ');
+            };
+
+            const checkAnswers = () => {
+                // Check Task 1
+                for (const [id, correctAnswers] of Object.entries(answers1)) {
+                    let userInput;
+                    const feedbackElementId = `feedback${id.substring(3)}`;
+                    let feedback = document.getElementById(feedbackElementId);
+                    
+                    if (!feedback) {
+                        feedback = document.createElement('div');
+                        feedback.id = feedbackElementId;
+                        feedback.classList.add('feedback');
+                        const inputOrGroup = document.getElementById(id) || document.querySelector(`.options-group[data-question-id='${id}']`);
+                        inputOrGroup.parentNode.appendChild(feedback);
+                    } else {
+                        feedback.textContent = '';
+                        feedback.classList.remove('correct', 'incorrect');
+                    }
+
+                    const group = document.querySelector(`.options-group[data-question-id='${id}']`);
+                    const input = document.getElementById(id);
+                    
+                    if (group) {
+                        const selectedButton = group.querySelector('.option-button.selected');
+                        userInput = selectedButton ? selectedButton.textContent.trim() : null;
+                    } else if (input) {
+                        userInput = input.value;
+                    }
+
+                    const isCorrect = correctAnswers.some(answer => normalizeString(answer) === normalizeString(userInput));
+
+                    if (isCorrect) {
+                        feedback.textContent = '✅ Правильно!';
+                        feedback.classList.add('correct');
+                    } else {
+                        feedback.textContent = '❌ Неправильно.';
+                        feedback.classList.add('incorrect');
+                        const explanationText = explanations[id];
+                        if (explanationText) {
+                            let explanationDiv = document.createElement('div');
+                            explanationDiv.classList.add('explanation');
+                            explanationDiv.textContent = explanationText;
+                            feedback.appendChild(explanationDiv);
+                        }
+                    }
+                }
+
+                // Check Task 2
+                for (const [id, correctAnswer] of Object.entries(answers2)) {
+                    const select = document.getElementById(id);
+                    const feedbackElementId = `feedback${id.substring(3)}`;
+                    let feedback = document.getElementById(feedbackElementId);
+                    
+                    if (!feedback) {
+                        feedback = document.createElement('div');
+                        feedback.id = feedbackElementId;
+                        feedback.classList.add('feedback');
+                        select.parentNode.appendChild(feedback);
+                    } else {
+                        feedback.textContent = '';
+                        feedback.classList.remove('correct', 'incorrect');
+                    }
+
+                    const userInput = select.value;
+                    
+                    if (normalizeString(userInput) === normalizeString(correctAnswer)) {
+                        feedback.textContent = '✅ Правильно!';
+                        feedback.classList.add('correct');
+                    } else {
+                        feedback.textContent = '❌ Неправильно.';
+                        feedback.classList.add('incorrect');
+                        const explanationText = explanations[id];
+                        if (explanationText) {
+                            let explanationDiv = document.createElement('div');
+                            explanationDiv.classList.add('explanation');
+                            explanationDiv.textContent = explanationText;
+                            feedback.appendChild(explanationDiv);
+                        }
+                    }
+                }
+            };
+            document.getElementById('checkButton').addEventListener('click', checkAnswers);
+
+
+            document.getElementById('resetButton').addEventListener('click', () => {
+                // Clear all input fields and selected options
+                document.querySelectorAll('input').forEach(input => input.value = '');
+                document.querySelectorAll('select').forEach(select => select.value = '');
+                document.querySelectorAll('.option-button').forEach(button => button.classList.remove('selected'));
+                document.querySelectorAll('.feedback').forEach(feedback => feedback.textContent = '');
+                document.querySelectorAll('.explanation').forEach(exp => exp.remove());
+            });
+
+            document.getElementById('transcriptButton').addEventListener('click', () => {
+                const scriptDiv = document.getElementById('audioScript');
+                if (scriptDiv.style.display === 'block') {
+                    scriptDiv.style.display = 'none';
+                } else {
+                    scriptDiv.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
